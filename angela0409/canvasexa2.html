@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Nombre"><br><br>
+        <input type="text" id="email" placeholder="Email"><br><br>
+        <input type="password" id="password" placeholder="Contraseña">
+        <button type="submit">Registrar</button>
+    </form>
+
+    <script>
+        const form = document.getElementById("formulario")
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault ();
+            const nombre = document.getElementById("nombre")
+            const email = document.getElementById("email")
+            const password = document.getElementById("password");
+
+            if (nombre.value === "" || email.value === "" || password.value === "") {
+                alert("Porfavor completa todos los campos ❌")
+            } else {
+                alert("Registro exitoso \u2139✅  👍  ");
+            }
+        });
+    </script>
+</body>
+</html>

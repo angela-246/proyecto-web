@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Compra de Producto</h2>
+
+    <label> Cantidad </label>
+    <input type="number" id="Cantidad"><br><br>
+
+    <button onclick="calcular()">Calcular precio</button>
+
+    <p id="Resultado"></p>
+    <script>
+        function calcular() {
+            const precioUnitario = 20; // precio fijo del producto
+            const cantidad = document.getElementById("Cantidad").value;
+
+            if (cantidad === "" || cantidad <= 0) {
+                document.getElementById("Resultado").textContent ="Porfavor ingresa una cantidad valida";
+             } else {
+                const total = cantidad * precioUnitario;
+                document.getElementById("Resultado").textContent =
+                "El precio unitario es: s/ ", total;
+
+             }
+        }
+    </script>
+</body>
+</html>

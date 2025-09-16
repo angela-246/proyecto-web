@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validar un Registro</title>
+
+</head>
+<body>
+    <h2>Registro</h2>
+    <form id="VALIDAR REGISTRO">
+        <label> Nombre</label><br>
+        <input type="text" id="nombre"><br><br>
+        <label> Email</label><br>
+        <input type="text" id="email"><br><br>
+        <label> Contraseña</label><br>
+        <input type="password" id="Contraseña"><br><br>
+        <button type="submit">Registrar</button>
+    </form>
+    <style>
+        input.vacio {
+            border: 2px solid red;
+        }
+    </style>
+    <script>
+        const form = document.getElementById("VALIDAR REGISTRO")
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); 
+            const nombre = document.getElementById("nombre").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const regexEmail = /^[^s@]+@[^\s@]+\.[^\s@]+$/;
+            if (nombre === "" || email === "") {
+                alert("Completar todos los campos ❌");
+            } else if (!regexEmail.test(email)) {
+                alert("Porfavor, Introduce un correo valido");
+            } else {
+                alert("Registrado con exito ✅");
+                form.reset();
+            }
+            
+        }) 
+        document.querySelector('form').addEventListener('submit', function(e) {
+    const nombre = document.querySelector('#nombre');
+    const email = document.querySelector('#email');
+    const password = document.querySelector('#password');
+
+    let valid = true;
+
+    // NOMBRE
+    if (nombre.value.trim() === '') {
+        nombre.classList.add('vacio');
+        valid = false;
+    } else {
+        nombre.classList.remove('vacio');
+    }
+
+    // EMAIL    
+    if (email.value.trim() === '') {
+        email.classList.add('vacio');
+        valid = false;
+    } else {
+        email.classList.remove('vacio');
+    }
+
+    // PASSWORD    
+    if (password.value.trim() === '') {
+        password.classList.add('vacio');
+        valid = false;
+    } else {
+        password.classList.remove('vacio');
+    }
+
+    // SI ALGUN CAMPO ESTA VACIO, NO SE ENVIA EL FORMULARIO
+    if (!valid) {
+        e.preventDefault();
+    }
+});
+
+    </script>
+</body>
+</html>
